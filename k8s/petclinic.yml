@@ -28,9 +28,17 @@ spec:
       labels:
         app: petclinic
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: workload
-          image: dsyer/petclinic
+          image: dsyer/petclinic:2.4.5
+          resources:
+            limits:
+              memory: "256Mi"
+            requests:
+              memory: "128Mi"
+              ephemeral-storage: "1Gi"
+              cpu: "500m"
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: postgres
