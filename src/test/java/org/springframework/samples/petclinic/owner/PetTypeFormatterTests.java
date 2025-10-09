@@ -70,9 +70,7 @@ class PetTypeFormatterTests {
 	@Test
 	void shouldThrowParseException() {
 		given(this.pets.findPetTypes()).willReturn(makePetTypes());
-		Assertions.assertThrows(ParseException.class, () -> {
-			petTypeFormatter.parse("Fish", Locale.ENGLISH);
-		});
+		Assertions.assertThrows(ParseException.class, () -> petTypeFormatter.parse("Fish", Locale.ENGLISH));
 	}
 
 	/**
@@ -81,16 +79,14 @@ class PetTypeFormatterTests {
 	 */
 	private List<PetType> makePetTypes() {
 		List<PetType> petTypes = new ArrayList<>();
-		petTypes.add(new PetType() {
-			{
-				setName("Dog");
-			}
-		});
-		petTypes.add(new PetType() {
-			{
-				setName("Bird");
-			}
-		});
+		PetType dogType = new PetType();
+		dogType.setName("Dog");
+		petTypes.add(dogType);
+
+		PetType birdType = new PetType();
+		birdType.setName("Bird");
+		petTypes.add(birdType);
+
 		return petTypes;
 	}
 
